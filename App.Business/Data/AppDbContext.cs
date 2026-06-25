@@ -1,89 +1,57 @@
-using App.Business.Models.Auth.Entity;
-using App.Business.Models.User.Entity;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
-namespace App.Business.Data;
-
-public class AppDbContext(DbContextOptions<AppDbContext> options)
-    : IdentityDbContext<User, Role, long>(options)
+namespace App.Business.Data
 {
-    public DbSet<Permission> Permissions { get; set; }
-    public DbSet<RolePermission> RolePermissions { get; set; }
+    using System.Linq.Expressions;
+    using Models.Auth.Entity;
+    using Models.User.Entity;
 
-    protected override void OnModelCreating(ModelBuilder builder)
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
-        base.OnModelCreating(builder);
+        public DbSet<User> Users { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
 
-        // 自定义表名
-        builder.Entity<User>().ToTable("User");
-        builder.Entity<Role>().ToTable("Role");
-        builder.Entity<IdentityUserRole<long>>().ToTable("UserRole");
-        builder.Entity<IdentityUserClaim<long>>().ToTable("UserClaim");
-        builder.Entity<IdentityUserLogin<long>>().ToTable("UserLogin");
-        builder.Entity<IdentityUserToken<long>>().ToTable("UserToken");
-        builder.Entity<IdentityRoleClaim<long>>().ToTable("RoleClaim");
-
-        // 软删除全局过滤器（仅对继承 BaseEntity 的实体生效）
-        foreach (var entityType in builder.Model.GetEntityTypes())
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            if (!typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) continue;
-            var parameter = System.Linq.Expressions.Expression.Parameter(entityType.ClrType, "e");
-            var property = System.Linq.Expressions.Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
-            var falseConstant = System.Linq.Expressions.Expression.Constant(false);
-            var comparison = System.Linq.Expressions.Expression.Equal(property, falseConstant);
-            var lambda = System.Linq.Expressions.Expression.Lambda(comparison, parameter);
+            base.OnModelCreating(modelBuilder);
 
-            builder.Entity(entityType.ClrType).HasQueryFilter(lambda);
-        }
-    }
-
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-    {
-        foreach (var entry in ChangeTracker.Entries())
-        {
-            switch (entry.Entity)
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
             {
-                case BaseEntity baseEntity:
-                    HandleBaseEntity(entry, baseEntity);
-                    break;
-                case User user:
-                    HandleUser(entry, user);
-                    break;
+                if (!typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) continue;
+                var parameter = Expression.Parameter(entityType.ClrType, "e");
+                var property = Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
+                var falseConstant = Expression.Constant(false);
+                var comparison = Expression.Equal(property, falseConstant);
+                var lambda = Expression.Lambda(comparison, parameter);
+
+                modelBuilder.Entity(entityType.ClrType)
+                    .HasQueryFilter(lambda);
             }
         }
-        return await base.SaveChangesAsync(cancellationToken);
-    }
 
-    private static void HandleBaseEntity(Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry entry, BaseEntity entity)
-    {
-        switch (entry.State)
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            case EntityState.Deleted:
-                entry.State = EntityState.Modified;
-                entity.IsDeleted = true;
-                entity.UpdateTime = DateTime.Now;
-                break;
-            case EntityState.Added:
-                entity.CreateTime = DateTime.Now;
-                break;
-            case EntityState.Modified:
-                entity.UpdateTime = DateTime.Now;
-                break;
-        }
-    }
-
-    private static void HandleUser(Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry entry, User user)
-    {
-        switch (entry.State)
-        {
-            case EntityState.Added:
-                user.CreateTime = DateTime.Now;
-                break;
-            case EntityState.Modified:
-                user.UpdateTime = DateTime.Now;
-                break;
+            foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+            {
+                switch (entry.State)
+                {
+                    case EntityState.Deleted:
+                        entry.State = EntityState.Modified;
+                        entry.Entity.IsDeleted = true;
+                        entry.Entity.UpdateTime = DateTime.Now;
+                        break;
+                    case EntityState.Added:
+                        entry.Entity.CreateTime = DateTime.Now;
+                        break;
+                    case EntityState.Modified:
+                        entry.Entity.UpdateTime = DateTime.Now;
+                        break;
+                }
+            }
+            return await base.SaveChangesAsync(cancellationToken);
         }
     }
 }

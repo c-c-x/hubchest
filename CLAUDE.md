@@ -7,7 +7,6 @@
 - Redis (StackExchange.Redis)
 - Mapster (DTO映射)
 - Z.EntityFramework.Plus (性能优化)
-- ASP.NET Core Identity (认证授权)
 
 ## Projects
 
@@ -18,61 +17,38 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
 管理后台，配置MySQL连接字符串（但实际用SqlServer）
 
 ### App.Business
-业务层核心 — DDD 模块化结构，每个模块含 Entity/Server 子目录
-
-- `Data/AppDbContext.cs` - IdentityDbContext 继承，自动软删除、时间戳
+业务层核心
+- 每一个模块都在Models下新建，如user模块
+- `Data/AppDbContext.cs` - EF上下文，自动软删除过滤、时间戳
 - `Data/BaseEntity.cs` - 实体基类：Id, IsDeleted, CreateTime, UpdateTime, CreateBy, UpdateBy
 - `Data/Page/` - 分页：IPagedResult, PagedRequestDto, PagedResult
-
-#### Models/User/ — 用户模块
-- `Entity/User.cs` — 继承 IdentityUser<long>，含昵称/头像/积分/等级等社区属性
-- `Server/UserServer.cs` — 用户资料管理（基于 UserManager）
-
-#### Models/Auth/ — 权限认证模块
-- `Entity/Role.cs` — 继承 IdentityRole<long>，含 DisplayName/IsSystem/Description
-- `Entity/Permission.cs` — 权限实体（继承 BaseEntity，软删除）
-- `Entity/RolePermission.cs` — 角色-权限关联
-- `Dto/LoginRequest.cs`, `LoginResponse.cs`, `RegisterRequest.cs` — 登录注册DTO
-- `Server/AuthServer.cs` — 认证业务（基于 UserManager/SignInManager/RoleManager）
-
-#### Authorization/ — 授权基础设施
-- `PermissionPolicies.cs` — 权限常量定义（user.create, post.delete 等）
-- `PermissionRequirement.cs` — 授权需求
-- `PermissionAuthorizationHandler.cs` — 权限处理器（基于 UserManager 查询）
-- `RequirePermissionAttribute.cs` — 权限注解
-- `AuthServiceCollectionExtensions.cs` — DI注册+种子数据
-
-#### Core Services
-- `JwtService.cs` — JWT令牌生成与验证
-- `RedisService.cs` — Get/Set/Exists/Delete/GetOrSetAsync
-- `AppServer.cs` — 业务基类，提供db属性和ToPagedResultAsync（EF+分页优化）
+- `Models/User/Entity/User.cs` - 用户实体：用户名/密码/邮箱/手机号/昵称/头像/简介/性别/生日/积分/等级/登录信息/扩展JSON
+- `Models/Auth/` - 权限认证模块
+  - `Entity/Role.cs` - 角色实体
+  - `Entity/Permission.cs` - 权限实体
+  - `Entity/UserRole.cs` - 用户角色关联
+  - `Entity/RolePermission.cs` - 角色权限关联
+  - `Dto/LoginRequest/Response.cs` - 登录DTO
+  - `Dto/RegisterRequest.cs` - 注册DTO
+- `Authorization/` - 授权基础设施
+  - `PermissionPolicies.cs` - 权限常量定义
+  - `PermissionRequirement.cs` - 授权需求
+  - `PermissionAuthorizationHandler.cs` - 权限处理器
+  - `RequirePermissionAttribute.cs` - 权限注解
+- `Services/` - 业务服务
+  - `AuthService.cs` - 登录/注册/权限查询
+  - `JwtService.cs` - JWT令牌生成与验证
+  - `PasswordHelper.cs` - PBKDF2密码哈希
+  - `AuthServiceCollectionExtensions.cs` - DI注册+种子数据
+- `Redis/` - RedisService: Get/Set/Exists/Delete/GetOrSetAsync
+- `AppServer.cs` - 业务基类，提供db属性和ToPagedResultAsync（EF+分页优化）
 
 ### App.Spider
 独立类库，非爬虫，被App.Business和App.Web.Server引用
 
 ## Key Features
-- ASP.NET Core Identity（UserManager/SignInManager/RoleManager）
-- 自定义 RBAC（Role-Permission 权限体系）
 - 软删除全局查询过滤器
 - SaveChanges自动设置创建/更新时间
 - 高性能分页（DeferredCount + Future）
 - Redis缓存服务
 - Mapster对象映射
-
-## API Endpoints
-
-### Web.Server
-- `POST /api/auth/login` — 登录
-- `POST /api/auth/register` — 注册
-- `POST /api/auth/logout` — 登出
-- `GET /api/auth/me` — 当前用户信息
-
-### AdminServer
-- `POST /api/admin/auth/login` — 管理员登录（仅 admin 角色）
-- `POST /api/admin/auth/logout` — 登出
-- `GET /api/admin/auth/me` — 当前管理员信息
-
-## Seed Account
-| 用户名 | 密码 | 角色 |
-|--------|------|------|
-| admin | admin123 | 管理员（全部权限） |
