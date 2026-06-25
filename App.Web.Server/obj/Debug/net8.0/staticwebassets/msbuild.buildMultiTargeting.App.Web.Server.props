@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\App.Web.Server.props" />
-</Project>
