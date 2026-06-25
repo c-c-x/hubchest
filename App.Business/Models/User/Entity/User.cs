@@ -3,7 +3,8 @@
     using System;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using Data;
+    using App.Business.Data;
+    using App.Business.Models.Auth.Entity;
     using Microsoft.EntityFrameworkCore;
 
     /// <summary>
@@ -138,6 +139,11 @@
         [Required]
         [Comment("扩展数据（JSON格式，预留扩展）")]
         public required string ExtData { get; set; }
+
+        // ---------- 导航属性 ----------
+
+        [Comment("用户拥有的角色")]
+        public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         // ======================================================================
         // 以下字段继承自 BaseEntity，已由基类提供：

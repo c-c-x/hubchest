@@ -3,12 +3,16 @@
 namespace App.Business.Data
 {
     using System.Linq.Expressions;
+    using Models.Auth.Entity;
     using Models.User.Entity;
 
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
         public DbSet<User> Users { get; set; }
-
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -23,13 +27,11 @@ namespace App.Business.Data
                 var comparison = Expression.Equal(property, falseConstant);
                 var lambda = Expression.Lambda(comparison, parameter);
 
-                // 调用 HasQueryFilter 并传入 Lambda
                 modelBuilder.Entity(entityType.ClrType)
                     .HasQueryFilter(lambda);
             }
         }
-        
-        
+
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
@@ -47,7 +49,6 @@ namespace App.Business.Data
                     case EntityState.Modified:
                         entry.Entity.UpdateTime = DateTime.Now;
                         break;
-                    
                 }
             }
             return await base.SaveChangesAsync(cancellationToken);
