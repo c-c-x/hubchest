@@ -51,7 +51,7 @@ public class AuthController(AuthServer authServer, UserServer userServer) : Cont
         return Ok(new { message = "已退出登录" });
     }
 
-    [HttpGet("me")]
+    [HttpPost("me")]
     public async Task<IActionResult> GetCurrentUser()
     {
         var userIdStr = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

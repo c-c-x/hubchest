@@ -44,7 +44,7 @@ public class AdminAuthController(AuthServer authServer, UserServer userServer) :
         return Ok(new { message = "已退出登录" });
     }
 
-    [HttpGet("me")]
+    [HttpPost("me")]
     public async Task<IActionResult> GetCurrentUser()
     {
         var userIdStr = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
