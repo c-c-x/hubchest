@@ -1,17 +1,22 @@
 using App.Business.Data;
 using App.Business.Models.Auth.Dto;
 using App.Business.Models.Auth.Entity;
-using App.Business.Models.User.Entity;
+using UserEntity = App.Business.Models.User.Entity.User;
+
+using App.Business.Services;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Business.Services;
+namespace App.Business.Models.Auth.Server;
 
-public class AuthService
+/// <summary>
+/// 认证模块应用服务 — 登录/注册/权限查询
+/// </summary>
+public class AuthServer
 {
     private readonly AppDbContext _db;
     private readonly JwtService _jwtService;
 
-    public AuthService(AppDbContext db, JwtService jwtService)
+    public AuthServer(AppDbContext db, JwtService jwtService)
     {
         _db = db;
         _jwtService = jwtService;
@@ -71,7 +76,7 @@ public class AuthService
         if (await _db.Users.AnyAsync(u => u.PhoneNumber == request.PhoneNumber))
             return (false, "手机号已被注册");
 
-        var user = new User
+        var user = new UserEntity
         {
             UserName = request.UserName,
             PasswordHash = PasswordHelper.Hash(request.Password),
@@ -87,7 +92,6 @@ public class AuthService
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
 
-        // 为新用户自动分配默认角色
         var defaultRole = await _db.Roles.FirstOrDefaultAsync(r => r.Name == "user");
         if (defaultRole != null)
         {
@@ -98,14 +102,6 @@ public class AuthService
         return (true, "");
     }
 
-    public async Task<User?> GetUserByIdAsync(long userId)
-    {
-        return await _db.Users
-            .Include(u => u.UserRoles)
-                .ThenInclude(ur => ur.Role)
-            .FirstOrDefaultAsync(u => u.Id == userId);
-    }
-
     public async Task<List<string>> GetUserPermissionsAsync(long userId)
     {
         return await _db.UserRoles
@@ -113,14 +109,6 @@ public class AuthService
             .SelectMany(ur => ur.Role.RolePermissions)
             .Select(rp => rp.Permission.Name)
             .Distinct()
-            .ToListAsync();
-    }
-
-    public async Task<List<string>> GetUserRolesAsync(long userId)
-    {
-        return await _db.UserRoles
-            .Where(ur => ur.UserId == userId)
-            .Select(ur => ur.Role.Name)
             .ToListAsync();
     }
 }

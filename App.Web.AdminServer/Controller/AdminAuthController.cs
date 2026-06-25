@@ -1,5 +1,6 @@
 using App.Business.Models.Auth.Dto;
-using App.Business.Services;
+using App.Business.Models.Auth.Server;
+using App.Business.Models.User.Server;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
@@ -9,14 +10,12 @@ namespace App.Web.AdminServer.Controller;
 
 [ApiController]
 [Route("api/admin/auth")]
-public class AdminAuthController(AuthService authService) : ControllerBase
+public class AdminAuthController(AuthServer authServer, UserServer userServer) : ControllerBase
 {
-    private readonly AuthService _authService = authService;
-
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        var result = await _authService.LoginAsync(request);
+        var result = await authServer.LoginAsync(request);
         if (result == null)
             return Unauthorized(new { message = "用户名或密码错误" });
 
@@ -52,12 +51,12 @@ public class AdminAuthController(AuthService authService) : ControllerBase
         if (userIdStr == null || !long.TryParse(userIdStr, out var userId))
             return Unauthorized();
 
-        var user = await _authService.GetUserByIdAsync(userId);
+        var user = await userServer.GetByIdAsync(userId);
         if (user == null)
             return Unauthorized();
 
-        var roles = await _authService.GetUserRolesAsync(userId);
-        var permissions = await _authService.GetUserPermissionsAsync(userId);
+        var roles = await userServer.GetUserRolesAsync(userId);
+        var permissions = await authServer.GetUserPermissionsAsync(userId);
 
         return Ok(new
         {

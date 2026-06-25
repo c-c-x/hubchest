@@ -1,6 +1,8 @@
 using App.Business.Authorization;
 using App.Business.Data;
 using App.Business.Models.Auth.Entity;
+using App.Business.Models.Auth.Server;
+using App.Business.Models.User.Server;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,7 +13,8 @@ public static class AuthServiceCollectionExtensions
 {
     public static IServiceCollection AddBusinessAuth(this IServiceCollection services)
     {
-        services.AddScoped<AuthService>();
+        services.AddScoped<AuthServer>();
+        services.AddScoped<UserServer>();
         services.AddScoped<JwtService>();
 
         services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
