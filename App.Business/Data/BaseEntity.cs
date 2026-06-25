@@ -11,19 +11,16 @@ namespace App.Business.Data
     public abstract class BaseEntity
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        [Comment("主键")]
+        [Comment("主键（雪花算法ID）")]
         public virtual long Id { get; set; }
 
         [Comment("软删除")]
-        public virtual bool IsDeleted { get; set; } = false; 
+        public virtual bool IsDeleted { get; set; } = false;
 
         [Comment("创建时间")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public virtual DateTime? CreateTime { get; set; }
-        
+
         [Comment("更新时间")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public virtual DateTime? UpdateTime { get; set; }
 
         [Comment("创建人")]

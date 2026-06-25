@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.Business.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260625025137_AddAuthTables")]
-    partial class AddAuthTables
+    [Migration("20260625062607_SwitchToSnowflakeId")]
+    partial class SwitchToSnowflakeId
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -28,18 +28,14 @@ namespace App.Business.Migrations
             modelBuilder.Entity("App.Business.Models.Auth.Entity.Permission", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasComment("主键");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+                        .HasComment("主键（雪花算法ID）");
 
                     b.Property<long?>("CreateBy")
                         .HasColumnType("bigint")
                         .HasComment("创建人");
 
                     b.Property<DateTime?>("CreateTime")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
                         .HasComment("创建时间");
 
@@ -75,7 +71,6 @@ namespace App.Business.Migrations
                         .HasComment("更新人");
 
                     b.Property<DateTime?>("UpdateTime")
-                        .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime2")
                         .HasComment("更新时间");
 
@@ -90,18 +85,14 @@ namespace App.Business.Migrations
             modelBuilder.Entity("App.Business.Models.Auth.Entity.Role", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasComment("主键");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+                        .HasComment("主键（雪花算法ID）");
 
                     b.Property<long?>("CreateBy")
                         .HasColumnType("bigint")
                         .HasComment("创建人");
 
                     b.Property<DateTime?>("CreateTime")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
                         .HasComment("创建时间");
 
@@ -135,7 +126,6 @@ namespace App.Business.Migrations
                         .HasComment("更新人");
 
                     b.Property<DateTime?>("UpdateTime")
-                        .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime2")
                         .HasComment("更新时间");
 
@@ -190,11 +180,8 @@ namespace App.Business.Migrations
             modelBuilder.Entity("App.Business.Models.User.Entity.User", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasComment("主键");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+                        .HasComment("主键（雪花算法ID）");
 
                     b.Property<string>("AvatarUrl")
                         .IsRequired()
@@ -217,7 +204,6 @@ namespace App.Business.Migrations
                         .HasComment("创建人");
 
                     b.Property<DateTime?>("CreateTime")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
                         .HasComment("创建时间");
 
@@ -281,7 +267,6 @@ namespace App.Business.Migrations
                         .HasComment("更新人");
 
                     b.Property<DateTime?>("UpdateTime")
-                        .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime2")
                         .HasComment("更新时间");
 

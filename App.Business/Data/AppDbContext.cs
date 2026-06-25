@@ -6,7 +6,7 @@ namespace App.Business.Data
     using Models.Auth.Entity;
     using Models.User.Entity;
 
-    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+    public class AppDbContext(DbContextOptions<AppDbContext> options, SnowflakeId snowflakeId) : DbContext(options)
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
@@ -29,6 +29,10 @@ namespace App.Business.Data
 
                 modelBuilder.Entity(entityType.ClrType)
                     .HasQueryFilter(lambda);
+
+                modelBuilder.Entity(entityType.ClrType)
+                    .Property(nameof(BaseEntity.Id))
+                    .ValueGeneratedNever();
             }
         }
 
@@ -44,6 +48,8 @@ namespace App.Business.Data
                         entry.Entity.UpdateTime = DateTime.Now;
                         break;
                     case EntityState.Added:
+                        if (entry.Entity.Id == 0)
+                            entry.Entity.Id = snowflakeId.NextId();
                         entry.Entity.CreateTime = DateTime.Now;
                         break;
                     case EntityState.Modified:
