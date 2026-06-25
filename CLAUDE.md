@@ -7,6 +7,7 @@
 - Entity Framework Core + SQL Server
 - Redis (StackExchange.Redis)
 - Mapster (DTO映射)
+- Swashbuckle (Swagger API 文档)
 - Z.EntityFramework.Plus (性能优化)
 - 雪花算法 (分布式唯一ID)
 - 自定义RBAC权限系统 (非 ASP.NET Core Identity)
@@ -17,11 +18,13 @@
 Web服务端，Razor组件应用，引用App.Business和App.Spider
 - 全部接口使用 POST + JSON 交互
 - 全局 CamelCase JSON 序列化
+- Swagger 文档入口: `/swagger`
 
 ### App.Web.AdminServer
 管理后台，配置MySQL连接字符串（但实际用SqlServer）
 - 全部接口使用 POST + JSON 交互
 - 全局 CamelCase JSON 序列化
+- Swagger 文档入口: `/swagger`
 
 ### App.Business
 业务层核心 — DDD 模块化结构
@@ -32,7 +35,7 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
     Dto/      - 请求/响应DTO
     Server/   - 模块应用服务（业务逻辑）
   ```
-- `Data/AppDbContext.cs` - EF上下文，自动软删除过滤，OnModelCreating 配置 ValueGeneratedNever
+- `Data/AppDbContext.cs` - EF上下文，自动软删除过滤，Id使用ValueGeneratedOnAdd+禁用Identity策略
 - `Data/BaseEntity.cs` - 实体基类：Id(雪花算法), IsDeleted, CreateTime, UpdateTime, CreateBy, UpdateBy
 - `Data/SnowflakeId.cs` - 雪花算法ID生成器（1bit+41bit时间戳+10bit节点+12bit序列号，线程安全）
 - `Data/AuditInterceptor.cs` - EF SaveChanges 拦截器，自动处理雪花ID/时间戳/审计人/软删除
@@ -77,6 +80,7 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
 - 响应为 JSON (CamelCase)
 - 认证方式: Cookie 认证 (登录成功后 SignIn)
 - 管理后台额外校验 `admin` 角色
+- Swagger UI 在线调试: `/swagger`
 
 ## Key Features
 - 软删除全局查询过滤器
@@ -84,6 +88,7 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
 - Id 使用雪花算法（分布式唯一，非自增）
 - 高性能分页（DeferredCount + Future）
 - Redis 缓存服务
-- Mapster 对象映射
+- Mapster 对象映射 (ProjectToType 自动投影)
+- Swagger 接口文档 (Controller/DTO XML 标注)
 - 自定义 RBAC：角色-权限分离，支持 `[RequirePermission]` 注解
 - 种子数据自动初始化角色和默认管理员
