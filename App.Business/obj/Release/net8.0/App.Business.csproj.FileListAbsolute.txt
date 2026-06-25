@@ -1,0 +1,16 @@
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\DotNetDisassembler\net8.0\App.Business.deps.json
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\DotNetDisassembler\net8.0\App.Business.runtimeconfig.json
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\DotNetDisassembler\net8.0\App.Business.dll
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\DotNetDisassembler\net8.0\App.Business.pdb
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\DotNetDisassembler\net8.0\App.Spider.pdb
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.csproj.AssemblyReference.cache
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.GeneratedMSBuildEditorConfig.editorconfig
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.AssemblyInfoInputs.cache
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.AssemblyInfo.cs
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.csproj.CoreCompileInputs.cache
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Busi.D974916C.Up2Date
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.dll
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\refint\App.Business.dll
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.pdb
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\App.Business.genruntimeconfig.cache
+F:\c#\projeck\HubChest\App.Business\obj\Release\net8.0\ref\App.Business.dll

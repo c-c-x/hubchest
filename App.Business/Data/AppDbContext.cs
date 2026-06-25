@@ -3,6 +3,7 @@
 namespace App.Business.Data
 {
     using System.Linq.Expressions;
+    using Microsoft.EntityFrameworkCore.Metadata;
     using Models.Auth.Entity;
     using Models.User.Entity;
 
@@ -28,11 +29,18 @@ namespace App.Business.Data
                 var lambda = Expression.Lambda(comparison, parameter);
 
                 modelBuilder.Entity(entityType.ClrType)
-                    .HasQueryFilter(lambda);
-
-                modelBuilder.Entity(entityType.ClrType)
                     .Property(nameof(BaseEntity.Id))
-                    .ValueGeneratedNever();
+                    .ValueGeneratedOnAdd();
+                modelBuilder.Entity(entityType.ClrType)
+                    .HasQueryFilter(lambda);
+            }
+
+            // 禁用 SQL Server Identity，Id 由雪花算法在 AuditInterceptor 中生成
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                if (!typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) continue;
+                entityType.FindProperty(nameof(BaseEntity.Id))
+                    ?.SetValueGenerationStrategy(SqlServerValueGenerationStrategy.None);
             }
         }
     }

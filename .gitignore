@@ -1,0 +1,26 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.log
+*.cache
+*.dll
+*.exe
+*.pdb
+*.runtimeconfig.json
+*.deps.json
+*.csproj.FileListAbsolute.txt
+*.csproj.CoreCompileInputs.cache
+
+## Rider
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+
+## OS
+Thumbs.db
+.DS_Store
