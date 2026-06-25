@@ -65,6 +65,20 @@
               "target": "Package",
               "version": "[8.0.28, )"
             },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.28, )"
+            },
+            "Microsoft.EntityFrameworkCore.Relational": {
+              "target": "Package",
+              "version": "[8.0.28, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.28, )"
+            },
             "Microsoft.Extensions.Configuration.Json": {
               "target": "Package",
               "version": "[8.0.1, )"
@@ -73,17 +87,13 @@
               "target": "Package",
               "version": "[8.0.1, )"
             },
-            "MySqlConnector": {
+            "StackExchange.Redis": {
               "target": "Package",
-              "version": "[2.6.0, )"
-            },
-            "Pomelo.EntityFrameworkCore.MySql": {
-              "target": "Package",
-              "version": "[9.0.0, )"
+              "version": "[2.8.16, )"
             },
             "Z.EntityFramework.Plus.EFCore": {
               "target": "Package",
-              "version": "[9.105.6, )"
+              "version": "[8.103.6, )"
             }
           },
           "imports": [
@@ -226,7 +236,7 @@
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[9.0.17, )"
+              "version": "[8.0.28, )"
             }
           },
           "imports": [

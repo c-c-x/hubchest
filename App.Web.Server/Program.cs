@@ -1,15 +1,19 @@
 using App.Business.Data;
+using App.Business.Redis;
 using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-var connectionString = builder.Configuration.GetValue<string>("Conn:mysql");
+var sqlConnectionString = builder.Configuration.GetValue<string>("Conn:sqlserver");
+var redisConnectionString = builder.Configuration.GetValue<string>("Conn:redis") ?? "";
 
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseSqlServer(sqlConnectionString));
+
+builder.Services.AddRedisService(redisConnectionString);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();

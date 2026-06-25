@@ -9,7 +9,7 @@ var connectionString = builder.Configuration.GetValue<string>("Conn:mysql");
 
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();

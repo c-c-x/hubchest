@@ -1,4 +1,5 @@
 F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\App.Business.deps.json
+F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\App.Business.runtimeconfig.json
 F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\App.Business.dll
 F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\App.Business.pdb
 F:\c#\projeck\HubChest\App.Business\bin\Debug\net8.0\App.Spider.dll
@@ -12,4 +13,5 @@ F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\App.Busi.D974916C.Up2Date
 F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\App.Business.dll
 F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\refint\App.Business.dll
 F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\App.Business.pdb
+F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\App.Business.genruntimeconfig.cache
 F:\c#\projeck\HubChest\App.Business\obj\Debug\net8.0\ref\App.Business.dll

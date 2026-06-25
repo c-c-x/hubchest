@@ -17,54 +17,118 @@ namespace App.Business.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.17")
-                .HasAnnotation("Relational:MaxIdentifierLength", 64);
+                .HasAnnotation("ProductVersion", "8.0.28")
+                .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("App.Business.Models.User.Entity.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("bigint")
+                        .HasComment("主键");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasComment("头像URL（CDN链接）");
+
+                    b.Property<string>("Bio")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasComment("个人简介（纯文本或Markdown）");
+
+                    b.Property<DateTime?>("Birthday")
+                        .HasColumnType("datetime2")
+                        .HasComment("出生日期（用于年龄计算）");
 
                     b.Property<long?>("CreateBy")
-                        .HasColumnType("bigint");
+                        .HasColumnType("bigint")
+                        .HasComment("创建人");
 
                     b.Property<DateTime?>("CreateTime")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime(6)");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime?>("CreateTime"));
-
-                    b.Property<long?>("DeleteBy")
-                        .HasColumnType("bigint");
+                        .HasColumnType("datetime2")
+                        .HasComment("创建时间");
 
                     b.Property<string>("Email")
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar(50)");
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasComment("电子邮箱（唯一，用于登录和找回密码）");
+
+                    b.Property<string>("ExtData")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasComment("扩展数据（JSON格式，预留扩展）");
+
+                    b.Property<byte?>("Gender")
+                        .HasColumnType("tinyint")
+                        .HasComment("性别（0:未知, 1:男, 2:女）");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("tinyint(1)");
+                        .HasColumnType("bit")
+                        .HasComment("软删除");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("LastLoginIp")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)")
+                        .HasComment("最后登录IP（支持IPv4/IPv6）");
+
+                    b.Property<DateTime?>("LastLoginTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("最后登录时间");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("int")
+                        .HasComment("用户等级（根据积分自动计算）");
+
+                    b.Property<string>("Nickname")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("varchar(50)");
+                        .HasColumnType("nvarchar(50)")
+                        .HasComment("显示昵称（用于社区展示）");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasComment("密码哈希（盐值+密文，不可逆）");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasComment("手机号码（唯一，用于登录和接收通知）");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int")
+                        .HasComment("当前积分（通过发帖、评论等累积）");
 
                     b.Property<long?>("UpdateBy")
-                        .HasColumnType("bigint");
+                        .HasColumnType("bigint")
+                        .HasComment("更新人");
 
                     b.Property<DateTime?>("UpdateTime")
                         .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime2")
+                        .HasComment("更新时间");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlComputedColumn(b.Property<DateTime?>("UpdateTime"));
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasComment("用户名（登录用，唯一）");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("User");
                 });
 #pragma warning restore 612, 618
         }

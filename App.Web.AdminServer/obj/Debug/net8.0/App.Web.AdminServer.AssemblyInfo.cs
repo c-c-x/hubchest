@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App.Web.AdminServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+389e087737f236d4856162dbee1c6b4b2f40dcfc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce3c5c49dced7b5e457245be8b6f8001c695a76b")]
 [assembly: System.Reflection.AssemblyProductAttribute("App.Web.AdminServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App.Web.AdminServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
