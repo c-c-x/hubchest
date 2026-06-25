@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet ef *)",
+      "Bash(dotnet build *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(dotnet add *)",
+      "Bash(git commit *)",
+      "Bash(git revert *)",
+      "Bash(git checkout *)",
+      "Bash(taskkill /F /PID 23052)",
+      "Bash(taskkill /F /PID 21940)",
+      "Bash(xargs cat *)",
+      "Bash(git reset *)",
+      "Bash(git rm *)",
+      "Bash(dotnet list *)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet-ildasm \"F:/c#/packages/microsoft.openapi/2.7.5/lib/net8.0/Microsoft.OpenApi.dll\")",
+      "Bash(xargs -I{} dotnet-ildasm \"{}\")"
+    ]
+  }
+}

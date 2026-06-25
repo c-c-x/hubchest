@@ -2,6 +2,7 @@ using App.Business.Data;
 using App.Business.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,9 +32,28 @@ builder.Services.AddControllers()
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "HubChest Admin API",
+        Version = "v1",
+        Description = "HubChest 管理后台接口"
+    });
+    var xmlFiles = Directory.GetFiles(AppContext.BaseDirectory, "*.xml", SearchOption.TopDirectoryOnly);
+    foreach (var xml in xmlFiles)
+        c.IncludeXmlComments(xml, true);
+});
+
 builder.Services.AddBusinessAuth();
 
 var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "HubChest Admin API v1");
+});
 
 app.UseAuthentication();
 app.UseAuthorization();

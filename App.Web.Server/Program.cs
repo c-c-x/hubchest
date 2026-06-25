@@ -3,6 +3,7 @@ using App.Business.Redis;
 using App.Business.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,9 +36,28 @@ builder.Services.AddControllers()
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "HubChest Web API",
+        Version = "v1",
+        Description = "HubChest 社区 Web 端接口"
+    });
+    var xmlFiles = Directory.GetFiles(AppContext.BaseDirectory, "*.xml", SearchOption.TopDirectoryOnly);
+    foreach (var xml in xmlFiles)
+        c.IncludeXmlComments(xml, true);
+});
+
 builder.Services.AddBusinessAuth();
 
 var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "HubChest Web API v1");
+});
 
 app.UseAuthentication();
 app.UseAuthorization();
