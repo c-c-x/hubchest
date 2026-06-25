@@ -9,8 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 var sqlConnectionString = builder.Configuration.GetValue<string>("Conn:sqlserver");
 var redisConnectionString = builder.Configuration.GetValue<string>("Conn:redis") ?? "";
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(sqlConnectionString));
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddDbContext<AppDbContext>((sp, options) =>
+    options.UseSqlServer(sqlConnectionString)
+        .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
 
 builder.Services.AddRedisService(redisConnectionString);
 
@@ -38,6 +41,15 @@ var app = builder.Build();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.Use((context, next) =>
+{
+    var userContext = context.RequestServices.GetRequiredService<UserContext>();
+    var userIdStr = context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    if (long.TryParse(userIdStr, out var userId))
+        userContext.UserId = userId;
+    return next();
+});
 app.UseAntiforgery();
 app.MapControllers();
 

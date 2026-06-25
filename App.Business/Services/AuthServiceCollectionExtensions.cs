@@ -17,6 +17,8 @@ public static class AuthServiceCollectionExtensions
         services.AddScoped<UserServer>();
         services.AddScoped<JwtService>();
         services.AddSingleton<SnowflakeId>();
+        services.AddScoped<UserContext>();
+        services.AddScoped<AuditInterceptor>();
 
         services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 

@@ -32,9 +32,11 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
     Dto/      - 请求/响应DTO
     Server/   - 模块应用服务（业务逻辑）
   ```
-- `Data/AppDbContext.cs` - EF上下文，自动软删除过滤、时间戳、雪花ID生成
+- `Data/AppDbContext.cs` - EF上下文，自动软删除过滤，OnModelCreating 配置 ValueGeneratedNever
 - `Data/BaseEntity.cs` - 实体基类：Id(雪花算法), IsDeleted, CreateTime, UpdateTime, CreateBy, UpdateBy
 - `Data/SnowflakeId.cs` - 雪花算法ID生成器（1bit+41bit时间戳+10bit节点+12bit序列号，线程安全）
+- `Data/AuditInterceptor.cs` - EF SaveChanges 拦截器，自动处理雪花ID/时间戳/审计人/软删除
+- `Data/UserContext.cs` - Scoped 用户上下文，由中间件从 HttpContext 填充 UserId
 - `Data/Page/` - 分页：IPagedResult, PagedRequestDto, PagedResult
 
 ### App.Business - 模块清单
@@ -78,7 +80,7 @@ Web服务端，Razor组件应用，引用App.Business和App.Spider
 
 ## Key Features
 - 软删除全局查询过滤器
-- SaveChanges 自动设置创建/更新时间，并为新实体生成雪花ID
+- AuditInterceptor 在 SavingChangesAsync 中自动设置创建/更新时间、雪花ID、审计人(CreateBy/UpdateBy)
 - Id 使用雪花算法（分布式唯一，非自增）
 - 高性能分页（DeferredCount + Future）
 - Redis 缓存服务

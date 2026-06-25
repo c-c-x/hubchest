@@ -6,7 +6,7 @@ namespace App.Business.Data
     using Models.Auth.Entity;
     using Models.User.Entity;
 
-    public class AppDbContext(DbContextOptions<AppDbContext> options, SnowflakeId snowflakeId) : DbContext(options)
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
@@ -34,30 +34,6 @@ namespace App.Business.Data
                     .Property(nameof(BaseEntity.Id))
                     .ValueGeneratedNever();
             }
-        }
-
-        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-        {
-            foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-            {
-                switch (entry.State)
-                {
-                    case EntityState.Deleted:
-                        entry.State = EntityState.Modified;
-                        entry.Entity.IsDeleted = true;
-                        entry.Entity.UpdateTime = DateTime.Now;
-                        break;
-                    case EntityState.Added:
-                        if (entry.Entity.Id == 0)
-                            entry.Entity.Id = snowflakeId.NextId();
-                        entry.Entity.CreateTime = DateTime.Now;
-                        break;
-                    case EntityState.Modified:
-                        entry.Entity.UpdateTime = DateTime.Now;
-                        break;
-                }
-            }
-            return await base.SaveChangesAsync(cancellationToken);
         }
     }
 }
