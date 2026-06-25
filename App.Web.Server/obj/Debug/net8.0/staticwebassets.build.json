@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "DkyXsI3Oml5ydcfWWkS6YPMHGUA9hxk0PNoOxbZ//dk=",
+  "Source": "App.Web.Server",
+  "BasePath": "_content/App.Web.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

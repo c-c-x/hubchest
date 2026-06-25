@@ -1,0 +1,11 @@
+F:\c#\projeck\HubChest\App.Spider\bin\Debug\net8.0\App.Spider.deps.json
+F:\c#\projeck\HubChest\App.Spider\bin\Debug\net8.0\App.Spider.dll
+F:\c#\projeck\HubChest\App.Spider\bin\Debug\net8.0\App.Spider.pdb
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.GeneratedMSBuildEditorConfig.editorconfig
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.AssemblyInfoInputs.cache
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.AssemblyInfo.cs
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.csproj.CoreCompileInputs.cache
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.dll
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\refint\App.Spider.dll
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\App.Spider.pdb
+F:\c#\projeck\HubChest\App.Spider\obj\Debug\net8.0\ref\App.Spider.dll
